@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Live Price Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Live crypto monitor</p>
+          <h1>Crypto Live Price Tracker</h1>
+          <p>Prices powered by the CoinGecko API with auto-refresh interval polling.</p>
+        </div>
+        <div class="controls">
+          <label>
+            Update interval
+            <select id="refreshInterval">
+              <option value="5000">5 seconds</option>
+              <option value="10000" selected>10 seconds</option>
+              <option value="15000">15 seconds</option>
+              <option value="30000">30 seconds</option>
+              <option value="60000">1 minute</option>
+            </select>
+          </label>
+          <button id="refreshNow" type="button">Refresh now</button>
+        </div>
+      </header>
+
+      <section class="status-bar">
+        <p id="lastUpdated">Last updated: pending...</p>
+        <p id="errorMessage" class="error"></p>
+      </section>
+
+      <section class="market-grid" id="marketGrid" aria-live="polite"></section>
+
+      <section class="footer-note">
+        <p>Tracking top crypto prices in USD from CoinGecko.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
